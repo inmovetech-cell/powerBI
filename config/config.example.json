@@ -1,0 +1,38 @@
+{
+  "_comment": "Copy this file to config.json and fill in your credentials. Never commit config.json to version control.",
+
+  "genesys_cloud": {
+    "client_id": "YOUR_OAUTH_CLIENT_ID",
+    "client_secret": "YOUR_OAUTH_CLIENT_SECRET",
+    "region": "mypurecloud.com",
+    "timeout_seconds": 30
+  },
+
+  "extraction": {
+    "default_lookback_hours": 24,
+    "page_size": 100,
+    "granularity": "PT30M",
+    "media_types": ["voice", "chat", "email", "callback", "message"],
+    "queue_ids": [],
+    "user_ids": []
+  },
+
+  "output": {
+    "format": "csv",
+    "directory": "./output",
+    "encoding": "utf-8-sig",
+    "date_format": "%Y-%m-%d",
+    "files": {
+      "conversations": "conversations_{date}.csv",
+      "queue_aggregates": "queue_aggregates_{date}.csv",
+      "agent_aggregates": "agent_aggregates_{date}.csv",
+      "queues_ref": "queues_reference.csv",
+      "users_ref": "users_reference.csv"
+    }
+  },
+
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s [%(levelname)s] %(name)s – %(message)s"
+  }
+}
